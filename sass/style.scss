@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: Ubuntu, system-ui, sans-serif;
+}
+
+$corPrincipal: rgb(0, 174, 255);
+$corSecundaria: rgb(75, 73, 73);
+$corClara: aliceblue;
+$cartaoCor1: orange;
+$cartaoCor2: rgb(139, 243, 54);
+$cartaoCor3: rgb(59, 198, 216);
+$gap: 40px;
+
+body {
+    background-color: rgb(184, 184, 184);
+}
+
+%titulo-cartao {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    color: $corClara;
+}
+
+%descricao-cartao {
+    font-size: 1rem;
+    text-align: center;
+    color: $corClara;
+}
+
+@mixin cartao-estilo($raio, $sombra, $cor) {
+    border-radius: $raio;
+    box-shadow: $sombra;
+    border-top: 5px solid $cor;
+    background-color: $corSecundaria;
+    padding: $gap;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#container {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+#cartoes {
+    display: flex;
+    gap: $gap;
+    height: 200px;
+    align-items: center;
+    padding: 0 20px;
+}
+
+#sombra1 {
+    @include cartao-estilo(10px,0 4px 15px rgba(99, 101, 102, 0.3) ,$cartaoCor1 );
+}
+
+#sombra2 {
+    @include cartao-estilo(10px,0 4px 15px rgba(99, 101, 102, 0.3) ,$cartaoCor2 );
+}
+
+#sombra3 {
+    @include cartao-estilo(10px,0 4px 15px rgba(99, 101, 102, 0.3) ,$cartaoCor3 );
+}
+
+.cartao {
+
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(99, 101, 102, 0.3);
+    }
+
+    h2 {
+        @extend %titulo-cartao;
+    }
+
+    p {
+        @extend %descricao-cartao;
+    }
+}
